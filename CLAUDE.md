@@ -32,6 +32,122 @@ The following will be chosen when the capstone direction is finalized. Do not as
 
 When adding dependencies or scaffolding, prefer widely adopted Node.js options and document the choice in `README.md`.
 
+## Coding Standards
+
+### Naming conventions
+
+Use consistent, descriptive names. Prefer clarity over brevity.
+
+**Files and folders**
+
+- **kebab-case** for file and directory names: `user-service.js`, `chat-handler.js`
+- Test files: `*.test.js` or `*.spec.js`, colocated with source or under `tests/`
+- Entry points and config files may follow tool conventions (e.g., `package.json`, `index.js`)
+
+**Code identifiers**
+
+| Kind | Convention | Example |
+|------|------------|---------|
+| Variables | camelCase | `userId`, `responseData` |
+| Functions | camelCase | `fetchUserProfile`, `parseInput` |
+| Constants | UPPER_SNAKE_CASE | `MAX_RETRIES`, `DEFAULT_TIMEOUT` |
+| Classes | PascalCase | `ChatService`, `ApiClient` |
+| Private / internal | leading underscore (optional) | `_cache`, `_validate` |
+| Environment variables | UPPER_SNAKE_CASE | `API_KEY`, `PORT` |
+
+**General naming rules**
+
+- Use nouns for variables and properties; use verbs for functions and methods
+- Avoid single-letter names except for short loops (`i`, `j`) or well-known idioms
+- Avoid abbreviations unless widely understood (`id`, `url`, `api` are fine)
+- Export one primary thing per module when practical; name the file after that export
+
+### Commit message guidelines
+
+Follow a clear, consistent format so history stays readable.
+
+**Format**
+
+```
+<type>: <short subject>
+
+[optional body]
+```
+
+**Types**
+
+| Type | Use for |
+|------|---------|
+| `feat` | New feature or capability |
+| `fix` | Bug fix |
+| `docs` | Documentation only |
+| `style` | Formatting, whitespace (no logic change) |
+| `refactor` | Code change that neither fixes a bug nor adds a feature |
+| `test` | Adding or updating tests |
+| `chore` | Tooling, deps, config, maintenance |
+
+**Rules**
+
+- Subject line: imperative mood, lowercase after the type, no trailing period
+  - Good: `feat: add health check endpoint`
+  - Bad: `Added health check endpoint.` or `fixing bug`
+- Keep the subject under ~72 characters
+- Use the body for *why* the change was made, not just *what* changed
+- One logical change per commit when possible
+- Reference issues in the body when applicable: `Closes #12`
+
+**Branch naming**
+
+- Branch from `main` with prefixes: `feature/`, `fix/`, `chore/`, `docs/`
+- Use kebab-case in branch names: `feature/user-auth`, `fix/rate-limit-handler`
+
+### Code formatting rules
+
+Apply these defaults for JavaScript/Node.js code until a formatter (e.g., Prettier) is configured. Once tooling is added, run the project formatter and treat its output as the source of truth.
+
+**Indentation and spacing**
+
+- 2 spaces for indentation (no tabs)
+- One statement per line where reasonable
+- Space after keywords: `if (`, `for (`, `while (`
+- Space around operators: `a + b`, `x === y`
+- No space before function parentheses: `function foo()` or `foo()`
+
+**Braces and blocks**
+
+- Opening brace on the same line for functions, conditionals, and loops (K&R / 1TBS style)
+- Always use braces for multi-line blocks; omit only for single-line early returns if the project already does so
+
+**Strings and quotes**
+
+- Use single quotes for strings unless the string contains a single quote
+- Use template literals for interpolation and multi-line strings
+
+**Imports and modules**
+
+- Use ES modules (`import` / `export`) or CommonJS (`require` / `module.exports`) consistently within a file — match the prevailing style in the repo
+- Group imports: built-in Node modules first, then external packages, then local modules
+- Remove unused imports and variables
+
+**Line length and file hygiene**
+
+- Prefer lines under 100 characters; break long expressions across lines with consistent indentation
+- End every file with a single newline
+- No trailing whitespace
+- No commented-out dead code in commits — delete it or restore it
+
+**Comments**
+
+- Code should be mostly self-explanatory; comment non-obvious logic, trade-offs, or constraints
+- Use `//` for single-line comments; `/* */` for multi-line blocks when needed
+- Do not add comments that merely restate what the code does
+
+**Error handling**
+
+- Handle errors explicitly; avoid empty `catch` blocks
+- Prefer `async`/`await` with `try`/`catch` over unhandled promise rejections
+- Throw or return errors with clear, actionable messages
+
 ## Repository Conventions
 
 ### General principles
@@ -44,23 +160,7 @@ When adding dependencies or scaffolding, prefer widely adopted Node.js options a
 
 ### File and folder layout
 
-No fixed layout yet. When structure is introduced, prefer a clear separation of concerns (e.g., entry point, routes/handlers, services, utilities, tests). Document the chosen layout in `README.md`.
-
-Naming guidance (adjust if the repo adopts different conventions):
-
-- Use **kebab-case** for file and folder names: `user-service.js`, `chat-handler.js`
-- Use **camelCase** for variables and functions
-- Use **PascalCase** for classes and constructor-style exports
-- Colocate tests next to source or under a dedicated `tests/` directory
-
-### Naming
-
-| Kind | Convention | Example |
-|------|------------|---------|
-| Variables / functions | camelCase | `fetchUserProfile` |
-| Constants | UPPER_SNAKE_CASE | `MAX_RETRIES` |
-| Classes | PascalCase | `ChatService` |
-| Environment variables | UPPER_SNAKE_CASE | `API_KEY` |
+No fixed layout yet. When structure is introduced, prefer a clear separation of concerns (e.g., entry point, routes/handlers, services, utilities, tests). Document the chosen layout in `README.md`. See **Coding Standards** for naming and formatting rules.
 
 ### Environment and secrets
 
@@ -82,11 +182,10 @@ Naming guidance (adjust if the repo adopts different conventions):
 - Mock external services and network calls in unit tests
 - Use descriptive test names that explain expected behavior
 
-### Git and commits
+### Pull requests
 
-- Branch from `main` with clear prefixes: `feature/`, `fix/`, `chore/`
-- Commit messages: imperative mood, concise subject (e.g., `Add health check endpoint`)
-- Keep pull requests focused; one logical change per PR when possible
+- Keep PRs focused; one logical change per PR when possible
+- Follow commit and branch conventions in **Coding Standards**
 
 ## Commands (once scaffolded)
 
