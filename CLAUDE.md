@@ -10,29 +10,37 @@ This file provides context for AI coding assistants working in this repository. 
 
 ### Confirmed
 
-| Area | Choice | Notes |
-|------|--------|-------|
-| Runtime | Node.js (LTS) | Primary language/runtime for the project |
-| Package manager | npm | Lockfile: `package-lock.json` |
+
+| Area            | Choice        | Notes                                    |
+| --------------- | ------------- | ---------------------------------------- |
+| Runtime         | Node.js (LTS) | Primary language/runtime for the project |
+| Package manager | npm           | Lockfile: `package-lock.json`            |
+
+
+
 
 ### To be decided
 
 The following will be chosen when the capstone direction is finalized. Do not assume specific tools unless they already exist in the repo:
 
-| Area | Status |
-|------|--------|
-| Language (JavaScript vs TypeScript) | TBD |
-| Web framework / API layer | TBD |
-| Frontend (if any) | TBD |
-| AI / LLM provider and SDK | TBD |
-| Database / storage | TBD |
-| Validation library | TBD |
-| Testing framework | TBD |
-| Linting / formatting | TBD |
+
+| Area                                | Status |
+| ----------------------------------- | ------ |
+| Language (JavaScript vs TypeScript) | TBD    |
+| Web framework / API layer           | TBD    |
+| Frontend (if any)                   | TBD    |
+| AI / LLM provider and SDK           | TBD    |
+| Database / storage                  | TBD    |
+| Validation library                  | TBD    |
+| Testing framework                   | TBD    |
+| Linting / formatting                | TBD    |
+
 
 When adding dependencies or scaffolding, prefer widely adopted Node.js options and document the choice in `README.md`.
 
 ## Coding Standards
+
+
 
 ### Naming conventions
 
@@ -46,14 +54,16 @@ Use consistent, descriptive names. Prefer clarity over brevity.
 
 **Code identifiers**
 
-| Kind | Convention | Example |
-|------|------------|---------|
-| Variables | camelCase | `userId`, `responseData` |
-| Functions | camelCase | `fetchUserProfile`, `parseInput` |
-| Constants | UPPER_SNAKE_CASE | `MAX_RETRIES`, `DEFAULT_TIMEOUT` |
-| Classes | PascalCase | `ChatService`, `ApiClient` |
-| Private / internal | leading underscore (optional) | `_cache`, `_validate` |
-| Environment variables | UPPER_SNAKE_CASE | `API_KEY`, `PORT` |
+
+| Kind                  | Convention                    | Example                          |
+| --------------------- | ----------------------------- | -------------------------------- |
+| Variables             | camelCase                     | `userId`, `responseData`         |
+| Functions             | camelCase                     | `fetchUserProfile`, `parseInput` |
+| Constants             | UPPER_SNAKE_CASE              | `MAX_RETRIES`, `DEFAULT_TIMEOUT` |
+| Classes               | PascalCase                    | `ChatService`, `ApiClient`       |
+| Private / internal    | leading underscore (optional) | `_cache`, `_validate`            |
+| Environment variables | UPPER_SNAKE_CASE              | `API_KEY`, `PORT`                |
+
 
 **General naming rules**
 
@@ -61,6 +71,8 @@ Use consistent, descriptive names. Prefer clarity over brevity.
 - Avoid single-letter names except for short loops (`i`, `j`) or well-known idioms
 - Avoid abbreviations unless widely understood (`id`, `url`, `api` are fine)
 - Export one primary thing per module when practical; name the file after that export
+
+
 
 ### Commit message guidelines
 
@@ -76,15 +88,17 @@ Follow a clear, consistent format so history stays readable.
 
 **Types**
 
-| Type | Use for |
-|------|---------|
-| `feat` | New feature or capability |
-| `fix` | Bug fix |
-| `docs` | Documentation only |
-| `style` | Formatting, whitespace (no logic change) |
+
+| Type       | Use for                                                 |
+| ---------- | ------------------------------------------------------- |
+| `feat`     | New feature or capability                               |
+| `fix`      | Bug fix                                                 |
+| `docs`     | Documentation only                                      |
+| `style`    | Formatting, whitespace (no logic change)                |
 | `refactor` | Code change that neither fixes a bug nor adds a feature |
-| `test` | Adding or updating tests |
-| `chore` | Tooling, deps, config, maintenance |
+| `test`     | Adding or updating tests                                |
+| `chore`    | Tooling, deps, config, maintenance                      |
+
 
 **Rules**
 
@@ -100,6 +114,8 @@ Follow a clear, consistent format so history stays readable.
 
 - Branch from `main` with prefixes: `feature/`, `fix/`, `chore/`, `docs/`
 - Use kebab-case in branch names: `feature/user-auth`, `fix/rate-limit-handler`
+
+
 
 ### Code formatting rules
 
@@ -148,7 +164,11 @@ Apply these defaults for JavaScript/Node.js code until a formatter (e.g., Pretti
 - Prefer `async`/`await` with `try`/`catch` over unhandled promise rejections
 - Throw or return errors with clear, actionable messages
 
+
+
 ## Repository Conventions
+
+
 
 ### General principles
 
@@ -157,6 +177,8 @@ Apply these defaults for JavaScript/Node.js code until a formatter (e.g., Pretti
 - **Keep it simple** — no over-engineering or speculative features
 - **Do not create commits** unless explicitly asked
 - **Do not add dependencies** without clear need
+
+
 
 ### File and folder layout
 
@@ -169,6 +191,8 @@ No fixed layout yet. When structure is introduced, prefer a clear separation of 
 - Load secrets via environment variables (e.g., `process.env`) — never hardcode them
 - Do not expose server-side secrets to client-side code
 
+
+
 ### AI / LLM integration (when applicable)
 
 - Keep prompts and model configuration in dedicated modules, not scattered through handlers
@@ -176,16 +200,22 @@ No fixed layout yet. When structure is introduced, prefer a clear separation of 
 - Avoid logging secrets, API keys, or sensitive user data
 - Mock external AI services in tests
 
+
+
 ### Testing (when tooling is added)
 
 - Test business logic and critical paths
 - Mock external services and network calls in unit tests
 - Use descriptive test names that explain expected behavior
 
+
+
 ### Pull requests
 
 - Keep PRs focused; one logical change per PR when possible
 - Follow commit and branch conventions in **Coding Standards**
+
+
 
 ## Commands (once scaffolded)
 
@@ -209,6 +239,8 @@ When implementing changes in this repo:
 4. Prefer Node.js built-ins and existing project dependencies over new packages
 5. Leave placeholders and TBD sections intact unless the user defines the project scope
 
+
+
 ## Out of scope (unless requested)
 
 - Choosing or committing to a full application architecture without user direction
@@ -216,3 +248,14 @@ When implementing changes in this repo:
 - Adding CI/CD, Docker, or deployment config without being asked
 - Large architectural rewrites
 - Committing generated files or `node_modules`
+
+
+
+## Project Rules Learned
+
+1. Every form must include explicit validation for all required fields before allowing submission.
+2. Every new feature must include automated tests covering both valid and invalid user input.
+3. All form controls must have accessible labels and support complete keyboard navigation.
+4. AI-generated code must be reviewed before committing, especially for unexpected files or assumptions.
+5. Run the full test suite before considering any implementation complete.
+
