@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — AI Capstone</title>
+    <link rel="stylesheet" href="/css/settings.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <p class="eyebrow">AI Capstone</p>
+        <h1>Settings</h1>
+        <p class="lede">
+          Configure application preferences and model defaults for your capstone project.
+        </p>
+      </header>
+
+      <main>
+        <div
+          id="form-status"
+          class="form-status"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+
+        <form id="settings-form" class="settings-form" novalidate>
+          <section class="form-section" aria-labelledby="general-heading">
+            <h2 id="general-heading">General</h2>
+
+            <div class="field">
+              <label for="application-name">Application name</label>
+              <input
+                id="application-name"
+                name="applicationName"
+                type="text"
+                required
+                autocomplete="organization"
+              />
+              <p
+                id="application-name-error"
+                class="field-error"
+                role="alert"
+                aria-live="polite"
+              ></p>
+            </div>
+
+            <div class="field">
+              <label for="theme">Theme</label>
+              <select id="theme" name="theme" required>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+              <p id="theme-error" class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="field field-checkbox">
+              <input
+                id="enable-notifications"
+                name="enableNotifications"
+                type="checkbox"
+              />
+              <label for="enable-notifications">Enable notifications</label>
+              <p
+                id="enable-notifications-error"
+                class="field-error"
+                role="alert"
+                aria-live="polite"
+              ></p>
+            </div>
+          </section>
+
+          <section class="form-section" aria-labelledby="model-heading">
+            <h2 id="model-heading">Model</h2>
+
+            <div class="field">
+              <label for="model-id">Model ID</label>
+              <input id="model-id" name="modelId" type="text" required />
+              <p id="model-id-error" class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="temperature">Temperature</label>
+              <input
+                id="temperature"
+                name="temperature"
+                type="number"
+                min="0"
+                max="2"
+                step="0.1"
+                required
+              />
+              <p id="temperature-error" class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="max-output-tokens">Max output tokens</label>
+              <input
+                id="max-output-tokens"
+                name="maxOutputTokens"
+                type="number"
+                min="1"
+                max="128000"
+                step="1"
+                required
+              />
+              <p
+                id="max-output-tokens-error"
+                class="field-error"
+                role="alert"
+                aria-live="polite"
+              ></p>
+            </div>
+
+            <div class="field">
+              <label for="system-prompt">System prompt</label>
+              <textarea id="system-prompt" name="systemPrompt" rows="5"></textarea>
+              <p id="system-prompt-error" class="field-error" role="alert" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <button type="submit" id="save-settings">Save settings</button>
+            <button type="button" id="reset-settings">Reset to last saved</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script type="module" src="/js/settings-form.js"></script>
+  </body>
+</html>
