@@ -82,6 +82,7 @@ Desktop.ini
 
 # Local development
 *.local
+data/settings.json
 
 # AI / tool artifacts (optional local outputs)
 .cursor/

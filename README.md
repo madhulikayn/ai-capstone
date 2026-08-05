@@ -60,7 +60,16 @@ The folder layout will be updated when the capstone architecture is chosen.
 
 ## Scripts
 
-Scripts will be documented here once `package.json` is added.
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start the dev server (settings UI at `/`) |
+| `npm start` | Same as `npm run dev` |
+
+Optional: set `PORT` (default `3000`) to change the listen port.
+
+## Settings UI
+
+A built-in settings form lets you configure app and model defaults (name, theme, model ID, temperature, tokens, system prompt, streaming). Values are stored in `data/settings.json` locally (gitignored). Copy `data/settings.example.json` for reference. **Do not** put API keys in the form — use `.env` when keys are required.
 
 ## Environment Variables
 

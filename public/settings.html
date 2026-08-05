@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — AI Capstone</title>
+    <link rel="stylesheet" href="/css/settings.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <p class="eyebrow">AI Capstone</p>
+        <h1>Settings</h1>
+        <p class="lede">
+          Configure application preferences and model defaults. API keys stay in your
+          <code>.env</code> file and are not stored here.
+        </p>
+      </header>
+
+      <main>
+        <form id="settings-form" class="settings-form" novalidate>
+          <section class="form-section" aria-labelledby="general-heading">
+            <h2 id="general-heading">General</h2>
+            <div class="field">
+              <label for="appName">Application name</label>
+              <input
+                id="appName"
+                name="appName"
+                type="text"
+                autocomplete="organization"
+                required
+                maxlength="80"
+              />
+              <p class="field-hint" id="appName-hint">Shown in the UI and logs.</p>
+              <p class="field-error" id="appName-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="theme">Theme</label>
+              <select id="theme" name="theme">
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+              <p class="field-error" id="theme-error" role="alert"></p>
+            </div>
+          </section>
+
+          <section class="form-section" aria-labelledby="model-heading">
+            <h2 id="model-heading">Model defaults</h2>
+            <div class="field">
+              <label for="modelId">Model ID</label>
+              <input
+                id="modelId"
+                name="modelId"
+                type="text"
+                placeholder="e.g. gpt-4o-mini"
+                maxlength="120"
+                autocomplete="off"
+              />
+              <p class="field-hint">Leave blank until your provider and model are chosen.</p>
+              <p class="field-error" id="modelId-error" role="alert"></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="temperature">Temperature</label>
+                <input
+                  id="temperature"
+                  name="temperature"
+                  type="number"
+                  min="0"
+                  max="2"
+                  step="0.1"
+                  inputmode="decimal"
+                />
+                <p class="field-hint">Higher values add randomness (0–2).</p>
+                <p class="field-error" id="temperature-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label for="maxOutputTokens">Max output tokens</label>
+                <input
+                  id="maxOutputTokens"
+                  name="maxOutputTokens"
+                  type="number"
+                  min="1"
+                  max="128000"
+                  step="1"
+                  inputmode="numeric"
+                />
+                <p class="field-error" id="maxOutputTokens-error" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="systemPrompt">System prompt</label>
+              <textarea
+                id="systemPrompt"
+                name="systemPrompt"
+                rows="5"
+                maxlength="8000"
+                placeholder="Optional instructions sent with each request."
+              ></textarea>
+              <p class="field-error" id="systemPrompt-error" role="alert"></p>
+            </div>
+
+            <div class="field field-checkbox">
+              <input id="enableStreaming" name="enableStreaming" type="checkbox" />
+              <label for="enableStreaming">Enable streaming responses</label>
+              <p class="field-error" id="enableStreaming-error" role="alert"></p>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="reset-button">Reset to saved</button>
+            <button type="submit" class="btn btn-primary" id="save-button">Save settings</button>
+          </div>
+
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </main>
+    </div>
+    <script type="module" src="/js/settings-form.js"></script>
+  </body>
+</html>
